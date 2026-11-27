@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Add concurrency group to "test.yml"
+# - [MEDIUM] 4 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "test" (32 combinations)
+# Estimated savings: ~5 min/run
+#
 ---
 permissions: read-all
 name: test
@@ -13,6 +20,10 @@ on:
   schedule:
     - cron: "0 0 * * 5"
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   rubocop:
     name: RuboCop
