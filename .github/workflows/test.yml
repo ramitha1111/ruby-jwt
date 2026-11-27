@@ -3,6 +3,7 @@ permissions: read-all
 name: test
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - "*"
